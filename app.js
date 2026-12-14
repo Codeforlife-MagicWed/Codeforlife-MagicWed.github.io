@@ -242,13 +242,14 @@
     // Smooth hero number count-up
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = Number(el.getAttribute('data-count')) || 0;
+      const suffix = el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '+';
       const duration = 1100;
       const start = performance.now();
       function step(now) {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const val = Math.round(eased * target);
-        el.textContent = progress < 1 ? `${val}` : `${target}+`;
+        el.textContent = progress < 1 ? `${val}` : `${target}${suffix}`;
         if (progress < 1) requestAnimationFrame(step);
       }
       setTimeout(() => requestAnimationFrame(step), 420);
@@ -396,6 +397,16 @@
                   ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-drawer>${esc(t('ui.liveDemo'))} <span class="arrow">↗</span></a>`
                   : ''
               }
+              ${
+                p.videoUrl
+                  ? `<a href="${p.videoUrl}" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-drawer>${esc(t('ui.videoDemo'))} <span class="arrow">↗</span></a>`
+                  : ''
+              }
+              ${
+                p.reportUrl
+                  ? `<a href="${p.reportUrl}" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-drawer>${esc(t('ui.reportPdf'))} <span class="arrow">↗</span></a>`
+                  : ''
+              }
               <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-drawer>${esc(t('ui.sourceCode'))} <span class="arrow">↗</span></a>
             </div>
           </div>
@@ -447,7 +458,8 @@
 
   function renderArchive() {
     const q = state.searchQuery.trim().toLowerCase();
-    const filtered = DATA.projects.filter((p) => {
+    const archiveItems = DATA.projects.filter((p) => !p.flagship);
+    const filtered = archiveItems.filter((p) => {
       const catMatch = state.activeCategory === 'all' || p.category === state.activeCategory;
       if (!catMatch) return false;
       if (!q) return true;
@@ -548,6 +560,34 @@
                 <span class="cta-btn__label">
                   <span class="cta-btn__text">${esc(t('ui.liveDemo'))}</span>
                   <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true">${esc(t('ui.liveDemo'))}</span>
+                </span>
+                <span class="cta-btn__icon" aria-hidden="true">
+                  <span class="cta-btn__arrow">↗</span>
+                  <span class="cta-btn__arrow cta-btn__arrow--clone">↗</span>
+                </span>
+              </a>`
+            : ''
+        }
+        ${
+          p.videoUrl
+            ? `<a href="${p.videoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--line">
+                <span class="cta-btn__label">
+                  <span class="cta-btn__text">${esc(t('ui.videoDemo'))}</span>
+                  <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true">${esc(t('ui.videoDemo'))}</span>
+                </span>
+                <span class="cta-btn__icon" aria-hidden="true">
+                  <span class="cta-btn__arrow">↗</span>
+                  <span class="cta-btn__arrow cta-btn__arrow--clone">↗</span>
+                </span>
+              </a>`
+            : ''
+        }
+        ${
+          p.reportUrl
+            ? `<a href="${p.reportUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--line">
+                <span class="cta-btn__label">
+                  <span class="cta-btn__text">${esc(t('ui.reportPdf'))}</span>
+                  <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true">${esc(t('ui.reportPdf'))}</span>
                 </span>
                 <span class="cta-btn__icon" aria-hidden="true">
                   <span class="cta-btn__arrow">↗</span>
