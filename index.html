@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Scroll progress hairline -->
@@ -74,11 +74,21 @@
 
           <div class="hero__cta-group mask-reveal" style="--delay: 0.64s">
             <a href="#selected" class="cta-btn cta-btn--solid">
-              <span data-i18n="hero.ctaWork">Xem dự án chọn lọc</span>
-              <span class="arrow arrow--down">↓</span>
+              <span class="cta-btn__flood" aria-hidden="true"></span>
+              <span class="cta-btn__label">
+                <span class="cta-btn__text" data-i18n="hero.ctaWork">Xem dự án chọn lọc</span>
+                <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true" data-i18n="hero.ctaWork">Xem dự án chọn lọc</span>
+              </span>
+              <span class="cta-btn__icon cta-btn__icon--down" aria-hidden="true">
+                <span class="cta-btn__arrow">↓</span>
+                <span class="cta-btn__arrow cta-btn__arrow--clone">↓</span>
+              </span>
             </a>
             <button type="button" class="cta-btn cta-btn--line" id="copyEmailHero">
-              <span>dohoangphuc795@gmail.com</span>
+              <span class="cta-btn__label">
+                <span class="cta-btn__text">dohoangphuc795@gmail.com</span>
+                <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true">dohoangphuc795@gmail.com</span>
+              </span>
             </button>
           </div>
         </div>
@@ -227,7 +237,7 @@
           <h2 class="contact-open__heading" data-i18n="contact.title">Cùng xây dựng hệ thống AI tiếp theo?</h2>
 
           <button type="button" class="giant-email" id="copyEmailFooter">
-            <span>dohoangphuc795@gmail.com</span>
+            <span class="giant-email__text">dohoangphuc795@gmail.com</span>
             <span class="giant-email__hint" data-i18n="contact.hint">Nhấn để sao chép</span>
           </button>
 
@@ -265,7 +275,7 @@
   <!-- Minimal Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

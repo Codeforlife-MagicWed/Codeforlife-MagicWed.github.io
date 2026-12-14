@@ -374,72 +374,177 @@ button {
   }
 }
 
+/* ==========================================================================
+   Tactile CTA Buttons: Liquid Entry Flood + Spotlight Border + Slot-Roll Text
+   ========================================================================== */
 .cta-btn {
+  --mx: 50%;
+  --my: 50%;
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.88rem 1.55rem;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.92rem 1.65rem;
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.32s var(--ease-out);
+  isolation: isolate;
+  transition: box-shadow 0.4s var(--ease-out), border-color 0.35s ease, color 0.3s ease;
 }
 
-.cta-btn::before {
-  content: '';
+/* Kinetic Slot-Roll Text */
+.cta-btn__label {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.cta-btn__text {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 0.52s var(--ease-out), opacity 0.35s ease;
+}
+
+.cta-btn__text--clone {
+  transform: translateY(125%);
+  opacity: 0;
+}
+
+.cta-btn:hover .cta-btn__text:not(.cta-btn__text--clone) {
+  transform: translateY(-125%);
+  opacity: 0;
+}
+
+.cta-btn:hover .cta-btn__text--clone {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Kinetic Arrow Slot */
+.cta-btn__icon {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  overflow: hidden;
+  width: 1.05em;
+  height: 1.25em;
+  place-items: center;
+}
+
+.cta-btn__arrow {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 0.52s var(--ease-out);
+}
+
+/* Diagonal arrow (↗) */
+.cta-btn__arrow--clone {
+  transform: translate(-120%, 120%);
+}
+
+.cta-btn:hover .cta-btn__arrow:not(.cta-btn__arrow--clone) {
+  transform: translate(120%, -120%);
+}
+
+.cta-btn:hover .cta-btn__arrow--clone {
+  transform: translate(0, 0);
+}
+
+/* Down arrow (↓) */
+.cta-btn__icon--down .cta-btn__arrow--clone {
+  transform: translateY(-130%);
+}
+
+.cta-btn:hover .cta-btn__icon--down .cta-btn__arrow:not(.cta-btn__arrow--clone) {
+  transform: translateY(130%);
+}
+
+.cta-btn:hover .cta-btn__icon--down .cta-btn__arrow--clone {
+  transform: translateY(0);
+}
+
+/* Solid Button: Cursor-origin Liquid Flood */
+.cta-btn--solid {
+  background: var(--ink);
+  color: #050608;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.cta-btn__flood {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
-  transform: translateX(-120%);
+  left: var(--mx);
+  top: var(--my);
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a5f3fc 0%, #38bdf8 65%, #0ea5e9 100%);
+  transform: translate(-50%, -50%) scale(0);
   transition: transform 0.65s var(--ease-out);
   pointer-events: none;
 }
 
-.cta-btn:hover::before {
-  transform: translateX(120%);
-}
-
-.cta-btn .arrow {
-  display: inline-block;
-  transition: transform 0.3s var(--ease-out);
-}
-
-.cta-btn:hover .arrow {
-  transform: translate(3px, -3px);
-}
-
-.cta-btn:hover .arrow--down {
-  transform: translateY(3px);
-}
-
-.cta-btn--solid {
-  background: var(--ink);
-  color: #050608;
+.cta-btn--solid:hover .cta-btn__flood {
+  transform: translate(-50%, -50%) scale(22);
 }
 
 .cta-btn--solid:hover {
-  background: #e0f2fe;
-  box-shadow: 0 0 28px -6px rgba(125, 211, 252, 0.55);
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.55), 0 12px 34px -8px rgba(56, 189, 248, 0.55);
 }
 
+/* Outline Button: Linear/Vercel Cursor-Tracking Spotlight Border + Inner Glow */
 .cta-btn--line {
-  border: 1px solid var(--line-hover);
+  background: rgba(12, 15, 22, 0.72);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .cta-btn--line::before {
-  background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.16) 50%, transparent 80%);
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(110px circle at var(--mx) var(--my), rgba(125, 211, 252, 0.95), rgba(56, 189, 248, 0.28) 45%, transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.cta-btn--line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(140px circle at var(--mx) var(--my), rgba(125, 211, 252, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.cta-btn--line:hover::before,
+.cta-btn--line:hover::after {
+  opacity: 1;
 }
 
 .cta-btn--line:hover {
-  border-color: var(--accent);
-  background: rgba(125, 211, 252, 0.06);
-  box-shadow: 0 0 24px -8px rgba(125, 211, 252, 0.35);
+  border-color: rgba(125, 211, 252, 0.25);
+  box-shadow: 0 10px 30px -12px rgba(56, 189, 248, 0.35);
+}
+
+.cta-btn--line .cta-btn__text--clone {
+  color: var(--accent);
 }
 
 /* Open inline hero metrics strip (no boxes!) */
@@ -1056,10 +1161,32 @@ button {
   font-size: clamp(1.35rem, 3.8vw, 3rem);
   font-weight: 500;
   letter-spacing: -0.025em;
-  color: var(--ink);
-  padding-bottom: 0.45rem;
-  transition: color 0.3s ease;
+  padding-bottom: 0.5rem;
   word-break: break-all;
+}
+
+.giant-email__text {
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 45%, #bae6fd 58%, #38bdf8 75%, var(--ink) 100%);
+  background-size: 240% 100%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.75s var(--ease-out);
+}
+
+.giant-email:hover .giant-email__text {
+  background-position: 82% 0%;
+}
+
+.giant-email::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
 }
 
 .giant-email::after {
@@ -1068,19 +1195,20 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, 0.18));
-  opacity: 0.65;
-  transition: opacity 0.3s ease, box-shadow 0.3s ease;
-}
-
-.giant-email:hover {
-  color: var(--accent);
+  height: 1.5px;
+  background: linear-gradient(90deg, #38bdf8, #bae6fd);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.6s var(--ease-out);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
 }
 
 .giant-email:hover::after {
-  opacity: 1;
-  box-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
+  transform: scaleX(1);
+}
+
+.giant-email:hover .giant-email__hint {
+  color: var(--accent);
 }
 
 .giant-email__hint {
@@ -1089,6 +1217,7 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
+  transition: color 0.3s ease;
 }
 
 .contact-open__links {

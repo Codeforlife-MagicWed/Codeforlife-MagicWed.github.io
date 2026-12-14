@@ -227,6 +227,16 @@
         requestAnimationFrame(tickAura);
       }
       requestAnimationFrame(tickAura);
+      // Track pointer coordinates inside .cta-btn for liquid entry flood & spotlight border
+      function updateBtnPointer(e) {
+        const btn = e.target.closest('.cta-btn');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        btn.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }
+      document.addEventListener('pointerover', updateBtnPointer, { passive: true });
+      document.addEventListener('pointermove', updateBtnPointer, { passive: true });
     }
 
     // Smooth hero number count-up
@@ -533,10 +543,29 @@
       <div class="drawer__actions">
         ${
           p.demoUrl
-            ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--solid">${esc(t('ui.liveDemo'))} <span class="arrow">↗</span></a>`
+            ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--solid">
+                <span class="cta-btn__flood" aria-hidden="true"></span>
+                <span class="cta-btn__label">
+                  <span class="cta-btn__text">${esc(t('ui.liveDemo'))}</span>
+                  <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true">${esc(t('ui.liveDemo'))}</span>
+                </span>
+                <span class="cta-btn__icon" aria-hidden="true">
+                  <span class="cta-btn__arrow">↗</span>
+                  <span class="cta-btn__arrow cta-btn__arrow--clone">↗</span>
+                </span>
+              </a>`
             : ''
         }
-        <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--line">${esc(t('ui.sourceCode'))} <span class="arrow">↗</span></a>
+        <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--line">
+          <span class="cta-btn__label">
+            <span class="cta-btn__text">${esc(t('ui.sourceCode'))}</span>
+            <span class="cta-btn__text cta-btn__text--clone" aria-hidden="true">${esc(t('ui.sourceCode'))}</span>
+          </span>
+          <span class="cta-btn__icon" aria-hidden="true">
+            <span class="cta-btn__arrow">↗</span>
+            <span class="cta-btn__arrow cta-btn__arrow--clone">↗</span>
+          </span>
+        </a>
       </div>
     `;
 
