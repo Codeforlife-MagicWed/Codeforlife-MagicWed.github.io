@@ -3,292 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đỗ Hoàng Phúc — AI Systems &amp; Agentic AI Engineer</title>
-  <meta name="description" content="Portfolio of Đỗ Hoàng Phúc (Codeforlife-MagicWed) — AI Systems Engineer building grounded AI agents, post-trained LLMs (LoRA/RLVR), RAG/GraphRAG pipelines, and production ML deployments." />
-  <meta property="og:title" content="Đỗ Hoàng Phúc — AI Systems & Agentic AI Engineer" />
-  <meta property="og:description" content="Building grounded AI agents, post-trained LLMs, multimodal voice systems & production ML infrastructure." />
+  <title>Đỗ Hoàng Phúc — AI Systems Engineer</title>
+  <meta name="description" content="Đỗ Hoàng Phúc (Codeforlife-MagicWed) — AI Systems Engineer building grounded AI agents, post-trained LLMs (LoRA/RLVR), GraphRAG retrieval, and production ML infrastructure." />
+  <meta property="og:title" content="Đỗ Hoàng Phúc — AI Systems Engineer" />
+  <meta property="og:description" content="Grounded AI Agents, Post-Trained LLMs, Voice AI & Production ML Systems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://codeforlife-magicwed.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2338bdf8'%3EHP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050608'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23f8fafc'%3EHP%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle architectural background grid + glow -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--amber" aria-hidden="true"></div>
+  <!-- Scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Sticky Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="container navbar__inner">
-      <a href="#top" class="brand" aria-label="Home">
-        <span class="brand__dot"></span>
-        <span class="brand__text">phuc<span class="brand__accent">.ai</span></span>
-        <span class="brand__tag">Codeforlife-MagicWed</span>
+  <!-- Smooth cursor ambient glow -->
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Minimal floating header -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark__dot" aria-hidden="true"></span>
+        <span>Đỗ Hoàng Phúc</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#flagships" data-i18n="nav.flagships">Dự án nổi bật</a>
-        <a href="#systems" data-i18n="nav.systems">Hệ thống</a>
-        <a href="#capabilities" data-i18n="nav.capabilities">Năng lực</a>
-        <a href="#journey" data-i18n="nav.journey">Hành trình</a>
-        <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#selected" class="nav__link" data-i18n="nav.work">Dự án</a>
+        <a href="#archive" class="nav__link" data-i18n="nav.archive">Danh mục</a>
+        <a href="#craft" class="nav__link" data-i18n="nav.craft">Chuyên môn</a>
+        <a href="#contact" class="nav__link" data-i18n="nav.contact">Liên hệ</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
-          <span class="lang-toggle__opt" data-lang-opt="vi">VI</span>
-          <span class="lang-toggle__sep">/</span>
-          <span class="lang-toggle__opt" data-lang-opt="en">EN</span>
+      <div class="topbar__right">
+        <button type="button" class="lang-switch" id="langToggle" aria-label="Switch language">
+          <span data-lang-opt="vi">VI</span>
+          <span class="lang-switch__slash">/</span>
+          <span data-lang-opt="en">EN</span>
         </button>
-        <a href="https://github.com/Codeforlife-MagicWed" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
+        <a href="https://github.com/Codeforlife-MagicWed" target="_blank" rel="noopener noreferrer" class="text-link">
+          GitHub <span class="arrow">↗</span>
         </a>
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#flagships" data-i18n="nav.flagships">Dự án nổi bật</a>
-      <a href="#systems" data-i18n="nav.systems">Hệ thống</a>
-      <a href="#capabilities" data-i18n="nav.capabilities">Năng lực</a>
-      <a href="#journey" data-i18n="nav.journey">Hành trình</a>
-      <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero container">
-      <div class="hero__content reveal">
-        <div class="status-pill">
-          <span class="status-pill__pulse"></span>
-          <span data-i18n="hero.status">Sẵn sàng cho vai trò AI Engineer &amp; Agentic Systems</span>
+    <!-- Full-bleed Open Hero with Interactive Kinetic Field -->
+    <section class="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="wrap hero__inner">
+        <div class="hero__meta mask-reveal" style="--delay: 0.05s">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.status">AI SYSTEMS ENGINEER · VINUNI AI20K TRACK 3 · AVAILABLE</span>
         </div>
 
-        <h1 class="hero__title">
-          <span class="hero__eyebrow" data-i18n="hero.greeting">Xin chào, mình là</span>
-          <span class="hero__name">Đỗ Hoàng Phúc</span>
+        <h1 class="hero__headline">
+          <span class="line-mask"><span class="line-inner" style="--delay: 0.14s" data-i18n="hero.line1">Xây dựng hệ thống</span></span>
+          <span class="line-mask"><span class="line-inner hero__headline--accent" style="--delay: 0.26s" data-i18n="hero.line2">Agentic AI &amp; LLM</span></span>
+          <span class="line-mask"><span class="line-inner" style="--delay: 0.38s" data-i18n="hero.line3">chạy thật, đo được.</span></span>
         </h1>
 
-        <p class="hero__role" data-i18n="hero.role">
-          AI Systems Engineer — thiết kế Agentic AI có kiểm chứng, Post-Training LLM (LoRA &amp; RLVR), hệ thống RAG/GraphRAG và triển khai mô hình thực tế.
-        </p>
+        <div class="hero__bottom">
+          <p class="hero__lead mask-reveal" style="--delay: 0.52s" data-i18n="hero.lead">
+            Từ kiến trúc đa tác tử (MCP, AI Gateway), Voice AI tiếng Việt (Pipecat), huấn luyện hậu kỳ LoRA/RLVR đến hạ tầng serving NVIDIA Triton và ứng dụng full-stack.
+          </p>
 
-        <p class="hero__bio" data-i18n="hero.bio">
-          Từ hạ tầng serving tốc độ cao với PyTorch → ONNX → NVIDIA Triton đến kiến trúc đa tác tử (MCP, AI Gateway), Voice AI thời gian thực (Pipecat) và ứng dụng AI full-stack. Mình tập trung xây dựng các hệ thống AI đo lường được, an toàn và chạy ổn định trong thực tế.
-        </p>
-
-        <div class="hero__actions">
-          <a href="#flagships" class="btn btn--primary">
-            <span data-i18n="hero.ctaPrimary">Khám phá dự án</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="https://github.com/Codeforlife-MagicWed" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            <span data-i18n="hero.ctaGithub">Xem GitHub</span>
-          </a>
-          <button type="button" class="btn btn--ghost" id="copyEmailHero">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span data-i18n="hero.ctaEmail">Sao chép Email</span>
-          </button>
-        </div>
-
-        <div class="hero__metrics">
-          <div class="metric">
-            <span class="metric__value" id="metricRepos">36+</span>
-            <span class="metric__label" data-i18n="metrics.repos">Public Repositories</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">19+</span>
-            <span class="metric__label" data-i18n="metrics.labs">Hệ thống Agentic &amp; LLM</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">4</span>
-            <span class="metric__label" data-i18n="metrics.domains">Mảng chuyên sâu</span>
+          <div class="hero__cta-group mask-reveal" style="--delay: 0.64s">
+            <a href="#selected" class="magnetic-btn magnetic-btn--solid" data-magnetic>
+              <span data-i18n="hero.ctaWork">Xem dự án chọn lọc</span>
+              <span class="arrow">↓</span>
+            </a>
+            <button type="button" class="magnetic-btn magnetic-btn--line" id="copyEmailHero" data-magnetic>
+              <span>dohoangphuc795@gmail.com</span>
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- Right: Interactive AI Systems Architecture Card -->
-      <aside class="hero__panel reveal" aria-label="AI Systems Architecture Overview">
-        <div class="telemetry-card">
-          <div class="telemetry-card__header">
-            <div class="telemetry-card__profile">
-              <img src="https://avatars.githubusercontent.com/u/188776339?v=4" alt="Đỗ Hoàng Phúc GitHub avatar" class="telemetry-card__avatar" width="44" height="44" />
-              <div>
-                <div class="telemetry-card__handle">@Codeforlife-MagicWed</div>
-                <div class="telemetry-card__sub" data-i18n="panel.sub">VinUni AI20K Track 3 · AI Systems</div>
-              </div>
-            </div>
-            <span class="badge badge--emerald" id="githubSyncBadge">GITHUB SYNC</span>
+        <!-- Open borderless inline stats bar -->
+        <div class="hero__strip mask-reveal" style="--delay: 0.76s">
+          <div class="strip-item">
+            <span class="strip-item__val" id="metricRepos" data-count="37">0</span>
+            <span class="strip-item__label" data-i18n="metrics.repos">Public repositories trên GitHub</span>
           </div>
-
-          <div class="telemetry-card__section-label" data-i18n="panel.pipelineTitle">
-            KIẾN TRÚC AI FULL-STACK (CHỌN TẦNG ĐỂ LỌC DỰ ÁN)
+          <div class="strip-item">
+            <span class="strip-item__val" data-count="19">0</span>
+            <span class="strip-item__label" data-i18n="metrics.systems">Hệ thống Agentic, RAG &amp; RLVR</span>
           </div>
-
-          <div class="pipeline-layers" id="pipelineLayers" role="group" aria-label="AI Stack Layers">
-            <!-- Populated by app.js -->
+          <div class="strip-item">
+            <span class="strip-item__val" id="githubSyncLabel">@Codeforlife-MagicWed</span>
+            <span class="strip-item__label" data-i18n="metrics.sync">Đồng bộ trực tiếp GitHub API</span>
           </div>
-
-          <div class="telemetry-card__detail" id="pipelineDetail">
-            <!-- Populated by app.js -->
-          </div>
-
-          <div class="telemetry-card__footer">
-            <span class="mono-meta">github.com/Codeforlife-MagicWed</span>
-            <a href="#systems" class="telemetry-card__jump" id="pipelineJump" data-i18n="panel.jump">Xem dự án tầng này →</a>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Flagship Spotlight -->
-    <section class="section container" id="flagships">
-      <div class="section__head reveal">
-        <span class="section__kicker" data-i18n="flagships.kicker">01 // DỰ ÁN TIÊU BIỂU</span>
-        <h2 class="section__title" data-i18n="flagships.title">Những hệ thống nổi bật nhất</h2>
-        <p class="section__desc" data-i18n="flagships.desc">
-          Tuyển chọn 4 dự án thể hiện rõ tư duy xây dựng sản phẩm AI hoàn chỉnh — từ ứng dụng full-stack có người dùng thật đến Voice AI, Multi-Agent MCP và huấn luyện hậu kỳ RLVR.
-        </p>
-      </div>
-
-      <div class="flagship-grid" id="flagshipGrid">
-        <!-- Populated by app.js -->
-      </div>
-    </section>
-
-    <!-- Interactive Systems & Repository Explorer -->
-    <section class="section container" id="systems">
-      <div class="section__head reveal">
-        <span class="section__kicker" data-i18n="systems.kicker">02 // DANH MỤC HỆ THỐNG</span>
-        <h2 class="section__title" data-i18n="systems.title">Kho dự án &amp; Phòng lab kỹ thuật</h2>
-        <p class="section__desc" data-i18n="systems.desc">
-          Lọc theo chuyên ngành hoặc tìm theo công nghệ (MCP, GRPO, LoRA, Pipecat, Triton, RAG, TypeScript...). Nhấn vào từng thẻ để xem kiến trúc chi tiết.
-        </p>
-      </div>
-
-      <div class="explorer-controls reveal">
-        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Project categories">
-          <!-- Populated by app.js -->
-        </div>
-        <div class="search-box">
-          <svg class="icon search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="projectSearch" class="search-box__input" placeholder="Tìm theo tên hoặc công nghệ..." aria-label="Search projects" />
-        </div>
-      </div>
-
-      <div class="projects-grid" id="projectsGrid">
-        <!-- Populated by app.js -->
-      </div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <p data-i18n="systems.empty">Không tìm thấy dự án phù hợp với từ khóa hiện tại.</p>
-        <button type="button" class="btn btn--secondary btn--sm" id="resetFilterBtn" data-i18n="systems.reset">Đặt lại bộ lọc</button>
-      </div>
-
-      <!-- Live GitHub Latest Activity Strip -->
-      <div class="live-strip reveal" id="liveStrip">
-        <div class="live-strip__head">
-          <div class="live-strip__title">
-            <span class="status-pill__pulse"></span>
-            <span data-i18n="live.title">Hoạt động mới nhất trên GitHub</span>
-          </div>
-          <a href="https://github.com/Codeforlife-MagicWed?tab=repositories" target="_blank" rel="noopener noreferrer" class="live-strip__all" data-i18n="live.all">Xem toàn bộ repositories →</a>
-        </div>
-        <div class="live-strip__items" id="liveRepoList">
-          <!-- Populated dynamically via GitHub API with static fallback -->
         </div>
       </div>
     </section>
 
-    <!-- Engineering Capabilities & Tech Matrix -->
-    <section class="section container" id="capabilities">
-      <div class="section__head reveal">
-        <span class="section__kicker" data-i18n="capabilities.kicker">03 // NĂNG LỰC KỸ THUẬT</span>
-        <h2 class="section__title" data-i18n="capabilities.title">Chuyên môn &amp; Hệ sinh thái công nghệ</h2>
-        <p class="section__desc" data-i18n="capabilities.desc">
-          Bao phủ toàn bộ vòng đời một hệ thống AI hiện đại: dữ liệu &amp; truy xuất, tinh chỉnh mô hình, điều phối agent, đánh giá/bảo mật và triển khai sản phẩm.
-        </p>
-      </div>
-
-      <div class="capabilities-grid" id="capabilitiesGrid">
-        <!-- Populated by app.js -->
+    <!-- Subtle kinetic typographic marquee (zero boxes) -->
+    <section class="marquee" aria-label="Core engineering domains">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>AGENTIC AI</span><i>·</i>
+          <span>MCP &amp; AI GATEWAY</span><i>·</i>
+          <span>PIPECAT VOICE AI</span><i>·</i>
+          <span>RLVR GRPO / DAPO</span><i>·</i>
+          <span>LORA SFT</span><i>·</i>
+          <span>GRAPHRAG</span><i>·</i>
+          <span>NVIDIA TRITON</span><i>·</i>
+          <span>FULL-STACK TYPESCRIPT</span><i>·</i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>AGENTIC AI</span><i>·</i>
+          <span>MCP &amp; AI GATEWAY</span><i>·</i>
+          <span>PIPECAT VOICE AI</span><i>·</i>
+          <span>RLVR GRPO / DAPO</span><i>·</i>
+          <span>LORA SFT</span><i>·</i>
+          <span>GRAPHRAG</span><i>·</i>
+          <span>NVIDIA TRITON</span><i>·</i>
+          <span>FULL-STACK TYPESCRIPT</span><i>·</i>
+        </div>
       </div>
     </section>
 
-    <!-- Engineering Journey Timeline -->
-    <section class="section container" id="journey">
-      <div class="section__head reveal">
-        <span class="section__kicker" data-i18n="journey.kicker">04 // HÀNH TRÌNH PHÁT TRIỂN</span>
-        <h2 class="section__title" data-i18n="journey.title">Từ MLOps nền tảng đến Agentic AI</h2>
-      </div>
+    <!-- 01. Selected Work — Open Editorial Bands (NO boxed cards!) -->
+    <section class="section" id="selected">
+      <div class="wrap">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">01 — <span data-i18n="selected.kicker">DỰ ÁN CHỌN LỌC</span></span>
+          <h2 class="section-title" data-i18n="selected.title">Những hệ thống tiêu biểu</h2>
+        </div>
 
-      <div class="timeline" id="timeline">
-        <!-- Populated by app.js -->
+        <div class="hairline draw-line"></div>
+
+        <div class="editorial-list" id="selectedList">
+          <!-- Rendered by app.js -->
+        </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section container" id="contact">
-      <div class="contact-card reveal">
-        <div class="contact-card__content">
-          <span class="section__kicker" data-i18n="contact.kicker">05 // KẾT NỐI</span>
-          <h2 class="contact-card__title" data-i18n="contact.title">Cùng xây dựng hệ thống AI tiếp theo?</h2>
-          <p class="contact-card__desc" data-i18n="contact.desc">
-            Mình luôn cởi mở trao đổi về cơ hội AI Engineer, LLM / Agentic Systems, dự án mã nguồn mở hoặc hợp tác sản phẩm công nghệ.
+    <!-- 02. Systems Archive — Clean Kinetic Index Table (NO 16-card wall!) -->
+    <section class="section" id="archive">
+      <div class="wrap">
+        <div class="section-head section-head--row reveal-up">
+          <div>
+            <span class="eyebrow">02 — <span data-i18n="archive.kicker">DANH MỤC HỆ THỐNG</span></span>
+            <h2 class="section-title" data-i18n="archive.title">Toàn bộ dự án &amp; phòng lab</h2>
+          </div>
+
+          <div class="archive-search">
+            <input type="search" id="projectSearch" class="minimal-input" placeholder="Tìm theo tên hoặc công nghệ..." aria-label="Search projects" />
+          </div>
+        </div>
+
+        <!-- Text tabs with animated sliding underline -->
+        <div class="tabs-bar reveal-up" id="filterTabs" role="tablist" aria-label="Categories">
+          <div class="tabs-bar__indicator" id="tabIndicator" aria-hidden="true"></div>
+          <!-- Tabs rendered by app.js -->
+        </div>
+
+        <div class="index-table" id="archiveTable">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="empty-msg" id="emptyState" hidden>
+          <span data-i18n="archive.empty">Không tìm thấy dự án phù hợp.</span>
+          <button type="button" class="text-link" id="resetFilterBtn" data-i18n="archive.reset">Đặt lại</button>
+        </div>
+
+        <!-- Clean inline GitHub sync footer line -->
+        <div class="github-feed reveal-up">
+          <span class="eyebrow" data-i18n="live.label">CẬP NHẬT GẦN NHẤT TRÊN GITHUB</span>
+          <div class="github-feed__links" id="liveRepoList">
+            <!-- Populated via GitHub API -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Craft & Journey — Open Sticky Two-Column Editorial (NO boxes!) -->
+    <section class="section" id="craft">
+      <div class="wrap split-editorial">
+        <div class="split-editorial__left reveal-up">
+          <span class="eyebrow">03 — <span data-i18n="craft.kicker">CHUYÊN MÔN &amp; HÀNH TRÌNH</span></span>
+          <h2 class="section-title" data-i18n="craft.title">Tư duy hệ thống xuyên suốt vòng đời AI</h2>
+          <p class="split-editorial__note" data-i18n="craft.note">
+            Không chỉ gọi API model — mình tập trung vào dữ liệu, truy xuất, tinh chỉnh trọng số, kiểm chứng tự động, bảo mật và tốc độ triển khai thực tế.
           </p>
         </div>
-        <div class="contact-card__actions">
-          <a href="mailto:dohoangphuc795@gmail.com" class="btn btn--primary">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+
+        <div class="split-editorial__right">
+          <div class="craft-block" id="capabilitiesList">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <div class="timeline-editorial">
+            <div class="eyebrow timeline-editorial__label" data-i18n="journey.kicker">MỐC HÀNH TRÌNH</div>
+            <div id="timelineList">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Full-Bleed Minimal Typographic Contact -->
+    <section class="section section--contact" id="contact">
+      <div class="wrap">
+        <div class="hairline draw-line"></div>
+        <div class="contact-open reveal-up">
+          <span class="eyebrow">04 — <span data-i18n="contact.kicker">LIÊN HỆ</span></span>
+          <h2 class="contact-open__heading" data-i18n="contact.title">Cùng xây dựng hệ thống AI tiếp theo?</h2>
+
+          <button type="button" class="giant-email" id="copyEmailFooter" data-magnetic>
             <span>dohoangphuc795@gmail.com</span>
-          </a>
-          <button type="button" class="btn btn--secondary" id="copyEmailFooter">
-            <span data-i18n="contact.copy">Sao chép địa chỉ email</span>
+            <span class="giant-email__hint" data-i18n="contact.hint">Nhấn để sao chép</span>
           </button>
-          <a href="https://github.com/Codeforlife-MagicWed" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            <span>github.com/Codeforlife-MagicWed</span>
-          </a>
+
+          <div class="contact-open__links">
+            <a href="https://github.com/Codeforlife-MagicWed" target="_blank" rel="noopener noreferrer" class="text-link">GitHub / Codeforlife-MagicWed <span class="arrow">↗</span></a>
+            <a href="https://energysync-bdo9.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-link">EnergySync Live App <span class="arrow">↗</span></a>
+            <a href="mailto:dohoangphuc795@gmail.com" class="text-link" data-i18n="contact.mailto">Gửi Email trực tiếp <span class="arrow">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <div class="footer__inner">
-      <p class="footer__copy">
-        © <span id="footerYear">2026</span> Đỗ Hoàng Phúc (<a href="https://github.com/Codeforlife-MagicWed" target="_blank" rel="noopener noreferrer">Codeforlife-MagicWed</a>)
-      </p>
-      <p class="footer__meta" data-i18n="footer.meta">
-        Thiết kế theo phong cách AI Systems Dark · Triển khai trên GitHub Pages
-      </p>
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>© 2026 Đỗ Hoàng Phúc</span>
+      <span data-i18n="footer.note">Hồ sơ kỹ thuật · GitHub Pages</span>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <button type="button" class="modal__close" id="modalClose" aria-label="Close modal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  <!-- Sleek Right Slide-Over Drawer (replaces boxy centered modal) -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="projectDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__top">
+      <span class="eyebrow" id="drawerEyebrow">SYSTEM BRIEF</span>
+      <button type="button" class="drawer__close" id="drawerClose" aria-label="Close">
+        <span data-i18n="ui.close">Đóng</span> ✕
       </button>
-      <div class="modal__body" id="modalBody">
-        <!-- Populated by app.js -->
-      </div>
     </div>
-  </div>
+    <div class="drawer__content" id="drawerContent">
+      <!-- Populated by app.js -->
+    </div>
+  </aside>
 
-  <!-- Toast Notification -->
+  <!-- Minimal Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
