@@ -746,7 +746,11 @@ button {
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.65rem 1.5rem;
+  grid-template-areas:
+    "date go"
+    "name name"
+    "tech tech";
+  gap: 0.35rem 1rem;
   padding: 1.35rem 0;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
@@ -755,8 +759,10 @@ button {
 
 @media (min-width: 820px) {
   .index-row {
-    grid-template-columns: 78px 1.2fr 1fr 140px 28px;
+    grid-template-columns: 78px 1.2fr 1fr 145px 28px;
+    grid-template-areas: "date name tech domain go";
     align-items: center;
+    gap: 0.65rem 1.5rem;
   }
 }
 
@@ -779,12 +785,14 @@ button {
 }
 
 .index-row__date {
+  grid-area: date;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--ink-3);
 }
 
 .index-row__name {
+  grid-area: name;
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 500;
@@ -798,19 +806,14 @@ button {
 }
 
 .index-row__tech {
+  grid-area: tech;
   font-family: var(--font-mono);
   font-size: 0.77rem;
   color: var(--ink-3);
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 820px) {
-  .index-row__tech {
-    grid-column: auto;
-  }
 }
 
 .index-row__domain {
+  grid-area: domain;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -826,6 +829,7 @@ button {
 }
 
 .index-row__go {
+  grid-area: go;
   justify-self: end;
   color: var(--ink-3);
   transition: transform 0.3s var(--ease-out), color 0.25s ease;

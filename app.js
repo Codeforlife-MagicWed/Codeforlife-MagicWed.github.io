@@ -484,7 +484,7 @@
     try {
       const [userRes, reposRes] = await Promise.all([
         fetch(`https://api.github.com/users/${DATA.profile.github}`),
-        fetch(`https://api.github.com/users/${DATA.profile.github}/repos?sort=updated&per_page=5`),
+        fetch(`https://api.github.com/users/${DATA.profile.github}/repos?sort=updated&per_page=10`),
       ]);
       if (userRes.ok) {
         const user = await userRes.json();
@@ -495,8 +495,12 @@
       if (reposRes.ok) {
         const repos = await reposRes.json();
         if (Array.isArray(repos) && repos.length > 0) {
-          state.liveRepos = repos;
-          renderLiveFeed();
+          const skip = new Set([DATA.profile.github.toLowerCase(), `${DATA.profile.github.toLowerCase()}.github.io`]);
+          const filtered = repos.filter((r) => !skip.has(String(r.name || '').toLowerCase()));
+          if (filtered.length > 0) {
+            state.liveRepos = filtered;
+            renderLiveFeed();
+          }
         }
       }
     } catch {
