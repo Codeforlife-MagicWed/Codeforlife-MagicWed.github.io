@@ -374,7 +374,9 @@ button {
   }
 }
 
-.magnetic-btn {
+.cta-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -382,28 +384,62 @@ button {
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: transform 0.28s var(--ease-out), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  will-change: transform;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.32s var(--ease-out);
 }
 
-.magnetic-btn--solid {
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.cta-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.cta-btn .arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.cta-btn:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.cta-btn:hover .arrow--down {
+  transform: translateY(3px);
+}
+
+.cta-btn--solid {
   background: var(--ink);
   color: #050608;
 }
 
-.magnetic-btn--solid:hover {
-  background: var(--accent);
+.cta-btn--solid:hover {
+  background: #e0f2fe;
+  box-shadow: 0 0 28px -6px rgba(125, 211, 252, 0.55);
 }
 
-.magnetic-btn--line {
+.cta-btn--line {
   border: 1px solid var(--line-hover);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.015);
 }
 
-.magnetic-btn--line:hover {
-  border-color: var(--ink);
+.cta-btn--line::before {
+  background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.16) 50%, transparent 80%);
+}
+
+.cta-btn--line:hover {
+  border-color: var(--accent);
+  background: rgba(125, 211, 252, 0.06);
+  box-shadow: 0 0 24px -8px rgba(125, 211, 252, 0.35);
 }
 
 /* Open inline hero metrics strip (no boxes!) */
@@ -442,7 +478,7 @@ button {
 }
 
 /* ==========================================================================
-   Kinetic Marquee Strip (Open typographic rhythm)
+   Interactive Draggable Kinetic Marquee Strip
    ========================================================================== */
 .marquee {
   border-top: 1px solid var(--line);
@@ -450,16 +486,18 @@ button {
   padding: 1.35rem 0;
   overflow: hidden;
   user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.marquee.is-dragging {
+  cursor: grabbing;
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 34s linear infinite;
-}
-
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
+  will-change: transform;
 }
 
 .marquee__group {
@@ -472,17 +510,17 @@ button {
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--ink-3);
+  transition: color 0.3s ease;
+}
+
+.marquee:hover .marquee__group {
+  color: var(--ink-2);
 }
 
 .marquee__group i {
   font-style: normal;
   color: var(--accent);
   opacity: 0.6;
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 
 /* ==========================================================================
@@ -732,13 +770,6 @@ button {
 
 .tab-btn.is-active {
   color: var(--ink);
-}
-
-.tab-btn sup {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ink-3);
-  margin-left: 0.2rem;
 }
 
 /* Index Rows */
@@ -1027,7 +1058,7 @@ button {
   letter-spacing: -0.025em;
   color: var(--ink);
   padding-bottom: 0.45rem;
-  transition: transform 0.3s var(--ease-out), color 0.25s ease;
+  transition: color 0.3s ease;
   word-break: break-all;
 }
 
@@ -1038,13 +1069,18 @@ button {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, 0.2));
-  transform-origin: left;
-  transition: transform 0.4s var(--ease-out);
+  background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, 0.18));
+  opacity: 0.65;
+  transition: opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
 .giant-email:hover {
   color: var(--accent);
+}
+
+.giant-email:hover::after {
+  opacity: 1;
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
 }
 
 .giant-email__hint {

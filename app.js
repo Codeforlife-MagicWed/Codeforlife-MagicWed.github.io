@@ -23,6 +23,9 @@
     cursorAura: document.getElementById('cursorAura'),
     topbar: document.getElementById('topbar'),
     heroCanvas: document.getElementById('heroCanvas'),
+    marquee: document.getElementById('marquee'),
+    marqueeTrack: document.getElementById('marqueeTrack'),
+    marqueeGroup: document.getElementById('marqueeGroup'),
     langToggle: document.getElementById('langToggle'),
     selectedList: document.getElementById('selectedList'),
     filterTabs: document.getElementById('filterTabs'),
@@ -226,19 +229,6 @@
       requestAnimationFrame(tickAura);
     }
 
-    // Magnetic hover physics
-    document.querySelectorAll('[data-magnetic]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const relX = e.clientX - rect.left - rect.width / 2;
-        const relY = e.clientY - rect.top - rect.height / 2;
-        el.style.transform = `translate3d(${relX * 0.16}px, ${relY * 0.22}px, 0)`;
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transform = 'translate3d(0, 0, 0)';
-      });
-    });
-
     // Smooth hero number count-up
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = Number(el.getAttribute('data-count')) || 0;
@@ -253,6 +243,105 @@
       }
       setTimeout(() => requestAnimationFrame(step), 420);
     });
+  }
+
+  /* ------------------------------------------------------------------
+     3b. Interactive Draggable Infinite Marquee (Auto-scroll + Drag)
+     ------------------------------------------------------------------ */
+  function initInteractiveMarquee() {
+    const marquee = els.marquee;
+    const track = els.marqueeTrack;
+    const group = els.marqueeGroup;
+    if (!marquee || !track || !group) return;
+
+    let groupWidth = group.offsetWidth || 1200;
+    let offset = 0;
+    let velocity = 0;
+    let dragging = false;
+    let hovered = false;
+    let lastX = 0;
+    const baseSpeed = reducedMotion ? 0 : 0.65;
+
+    function measure() {
+      groupWidth = group.offsetWidth || 1200;
+    }
+    window.addEventListener('resize', measure, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure);
+    }
+
+    marquee.addEventListener('pointerenter', () => {
+      hovered = true;
+    });
+    marquee.addEventListener('pointerleave', () => {
+      hovered = false;
+    });
+
+    marquee.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      velocity = 0;
+      marquee.classList.add('is-dragging');
+      if (marquee.setPointerCapture) {
+        try { marquee.setPointerCapture(e.pointerId); } catch {}
+      }
+    });
+
+    marquee.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      offset += dx;
+      velocity = dx;
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      marquee.classList.remove('is-dragging');
+      if (e && marquee.releasePointerCapture) {
+        try { marquee.releasePointerCapture(e.pointerId); } catch {}
+      }
+    }
+
+    marquee.addEventListener('pointerup', endDrag);
+    marquee.addEventListener('pointercancel', endDrag);
+
+    // Optional horizontal trackpad/wheel glide when hovered
+    marquee.addEventListener(
+      'wheel',
+      (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 0) {
+          e.preventDefault();
+          offset -= e.deltaX * 0.8;
+          velocity = -e.deltaX * 0.12;
+        }
+      },
+      { passive: false }
+    );
+
+    function tick() {
+      if (!dragging) {
+        if (Math.abs(velocity) > 0.05) {
+          offset += velocity;
+          velocity *= 0.94;
+        } else {
+          velocity = 0;
+          const speed = hovered ? baseSpeed * 0.35 : baseSpeed;
+          offset -= speed;
+        }
+      }
+
+      if (groupWidth > 0) {
+        while (offset <= -groupWidth) offset += groupWidth;
+        while (offset > 0) offset -= groupWidth;
+      }
+
+      track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
   }
 
   /* ------------------------------------------------------------------
@@ -318,14 +407,10 @@
     // Keep indicator element, replace buttons cleanly
     const buttonsHtml = DATA.categories
       .map((cat) => {
-        const count =
-          cat.id === 'all'
-            ? DATA.projects.length
-            : DATA.projects.filter((p) => p.category === cat.id).length;
         const active = cat.id === state.activeCategory ? 'is-active' : '';
         return `
           <button type="button" class="tab-btn ${active}" role="tab" aria-selected="${cat.id === state.activeCategory}" data-cat="${cat.id}">
-            ${esc(pick(cat))}<sup>${count}</sup>
+            ${esc(pick(cat))}
           </button>
         `;
       })
@@ -448,10 +533,10 @@
       <div class="drawer__actions">
         ${
           p.demoUrl
-            ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="magnetic-btn magnetic-btn--solid">${esc(t('ui.liveDemo'))} ↗</a>`
+            ? `<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--solid">${esc(t('ui.liveDemo'))} <span class="arrow">↗</span></a>`
             : ''
         }
-        <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="magnetic-btn magnetic-btn--line">${esc(t('ui.sourceCode'))} ↗</a>
+        <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--line">${esc(t('ui.sourceCode'))} <span class="arrow">↗</span></a>
       </div>
     `;
 
@@ -591,6 +676,7 @@
   renderAll();
   initHeroCanvas();
   initMotionFX();
+  initInteractiveMarquee();
   initReveals();
   syncGitHub();
 })();

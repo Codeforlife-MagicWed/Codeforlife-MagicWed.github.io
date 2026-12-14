@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Scroll progress hairline -->
@@ -73,11 +73,11 @@
           </p>
 
           <div class="hero__cta-group mask-reveal" style="--delay: 0.64s">
-            <a href="#selected" class="magnetic-btn magnetic-btn--solid" data-magnetic>
+            <a href="#selected" class="cta-btn cta-btn--solid">
               <span data-i18n="hero.ctaWork">Xem dự án chọn lọc</span>
-              <span class="arrow">↓</span>
+              <span class="arrow arrow--down">↓</span>
             </a>
-            <button type="button" class="magnetic-btn magnetic-btn--line" id="copyEmailHero" data-magnetic>
+            <button type="button" class="cta-btn cta-btn--line" id="copyEmailHero">
               <span>dohoangphuc795@gmail.com</span>
             </button>
           </div>
@@ -101,10 +101,20 @@
       </div>
     </section>
 
-    <!-- Subtle kinetic typographic marquee (zero boxes) -->
-    <section class="marquee" aria-label="Core engineering domains">
-      <div class="marquee__track">
-        <div class="marquee__group">
+    <!-- Interactive draggable kinetic marquee -->
+    <section class="marquee" id="marquee" aria-label="Core engineering domains">
+      <div class="marquee__track" id="marqueeTrack">
+        <div class="marquee__group" id="marqueeGroup">
+          <span>AGENTIC AI</span><i>·</i>
+          <span>MCP &amp; AI GATEWAY</span><i>·</i>
+          <span>PIPECAT VOICE AI</span><i>·</i>
+          <span>RLVR GRPO / DAPO</span><i>·</i>
+          <span>LORA SFT</span><i>·</i>
+          <span>GRAPHRAG</span><i>·</i>
+          <span>NVIDIA TRITON</span><i>·</i>
+          <span>FULL-STACK TYPESCRIPT</span><i>·</i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
           <span>AGENTIC AI</span><i>·</i>
           <span>MCP &amp; AI GATEWAY</span><i>·</i>
           <span>PIPECAT VOICE AI</span><i>·</i>
@@ -216,7 +226,7 @@
           <span class="eyebrow">04 — <span data-i18n="contact.kicker">LIÊN HỆ</span></span>
           <h2 class="contact-open__heading" data-i18n="contact.title">Cùng xây dựng hệ thống AI tiếp theo?</h2>
 
-          <button type="button" class="giant-email" id="copyEmailFooter" data-magnetic>
+          <button type="button" class="giant-email" id="copyEmailFooter">
             <span>dohoangphuc795@gmail.com</span>
             <span class="giant-email__hint" data-i18n="contact.hint">Nhấn để sao chép</span>
           </button>
@@ -255,7 +265,7 @@
   <!-- Minimal Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
